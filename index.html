@@ -11,6 +11,10 @@
 </head>
 <body>
 
+  <nav class="drawer" aria-label="Sections">
+    <a href="#about">about</a><a href="#projects">projects</a><a href="#contact">contact</a>
+  </nav>
+
   <main class="page">
 
     <header class="card">
@@ -45,8 +49,14 @@
     <section class="card" id="projects">
       <p class="catalog-no">catalog no. 003 — shelf</p>
       <h2 class="card-title">projects on file</h2>
+      <button class="flip" type="button" aria-pressed="false">
+        <span class="flip__inner">
+          <span class="flip__face"><b>This portfolio</b><br>tap to turn the card over ↻</span>
+          <span class="flip__face flip__back" aria-hidden="true">My first GitHub project. Built by hand with HTML, CSS and JavaScript.</span>
+        </span>
+      </button>
       <div class="project-slot">
-        <p class="project-slot__title">— slot empty, first entry pending —</p>
+        <p class="project-slot__title">— next slot, entry pending —</p>
         <p class="project-slot__note">This shelf is where real projects will live. Check back soon.</p>
       </div>
     </section>
