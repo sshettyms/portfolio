@@ -233,3 +233,36 @@ html { scroll-behavior: smooth; }
   .card:first-of-type { padding-top: 60px; }
   .stamp { top: 16px; right: 16px; }
 }
+/* ---------- Opening animation ---------- */
+.splash {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: 20px; text-align: center; overflow: hidden;
+  background: var(--paper);
+  animation: splash-out .5s 3.1s forwards;
+}
+.splash p {
+  margin: 6px; opacity: 0;
+  animation: splash-in .7s forwards, splash-zoom 1s 2s ease-in forwards;
+}
+.splash__name {
+  font: 700 clamp(28px, 7vw, 48px) var(--font-display);
+  transform-origin: 50% 130%;
+}
+.splash .splash__word {
+  color: var(--rust); letter-spacing: .3em; text-transform: uppercase;
+  transform-origin: 50% -100%;
+  animation-delay: .6s, 2s;
+}
+@keyframes splash-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes splash-zoom {
+  from { opacity: 1; }
+  to { scale: 6; opacity: 0; }
+}
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+.card.shown .stamp { animation-delay: 3.4s; }
+@media (prefers-reduced-motion: reduce) { .splash { display: none; } }
