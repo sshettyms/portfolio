@@ -20,14 +20,16 @@ if (!calm) {
   }), { threshold: 0.15 });
   document.querySelectorAll('.card').forEach(c => { c.classList.add('hidden'); seen.observe(c); });
 
-  // Typewriter effect on the tagline
+    // Typewriter effect on the tagline
   const tag = document.querySelector('.tagline');
   const text = tag.textContent;
   tag.style.minHeight = tag.offsetHeight + 'px';
   tag.textContent = '';
   let i = 0;
-  const type = setInterval(() => {
-    tag.textContent = text.slice(0, ++i);
-    if (i >= text.length) clearInterval(type);
-  }, 45);
+  setTimeout(() => {
+    const type = setInterval(() => {
+      tag.textContent = text.slice(0, ++i);
+      if (i >= text.length) clearInterval(type);
+    }, 45);
+  }, 3400);
 }
