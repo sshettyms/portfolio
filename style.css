@@ -266,3 +266,5 @@ html { scroll-behavior: smooth; }
 @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
 .card.shown .stamp { animation-delay: 3.4s; }
 @media (prefers-reduced-motion: reduce) { .splash { display: none; } }
+
+.flip__hint { opacity: 0.6; font-size: 13px; }
