@@ -213,3 +213,19 @@ button:focus-visible {
   color: var(--ink-faint);
   padding-top: 8px;
 }
+
+/* ---------- Motion and depth ---------- */
+html { scroll-behavior: smooth; }
+.card { scroll-margin-top: 60px; transition: opacity .6s, transform .35s, box-shadow .35s; }
+.card:hover { box-shadow: 9px 12px 0 var(--paper-edge); }
+.card.hidden { opacity: 0; transform: translateY(50px) rotate(-3deg); }
+.card.shown .stamp { animation: thump .5s .4s both; }
+@keyframes thump { from { opacity: 0; transform: scale(2.6) rotate(-14deg); } 70% { opacity: 1; transform: scale(.9) rotate(8deg); } to { transform: rotate(6deg); } }
+.drawer { position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; gap: 6px; }
+.drawer a { background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 0 0 8px 8px; padding: 6px 16px; font-size: 13px; text-decoration: none; transition: padding .2s; }
+.drawer a:hover { padding-top: 14px; }
+.flip { display: block; width: 100%; margin-bottom: 16px; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; perspective: 900px; }
+.flip__inner { display: grid; transform-style: preserve-3d; transition: transform .7s; }
+.flip__face { grid-area: 1 / 1; padding: 24px; border: 1px solid var(--ink-faint); border-radius: 3px; background: #F3EEDF; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip__back { transform: rotateY(180deg); background: var(--ink); color: var(--paper); }
+.flip[aria-pressed="true"] .flip__inner { transform: rotateY(180deg); }
