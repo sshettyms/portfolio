@@ -28,9 +28,6 @@
 body {
   margin: 0;
   background-color: #DCD4BC;
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(0,0,0,0.045) 1px, transparent 0);
-  background-size: 14px 14px;
   color: var(--ink);
   font-family: var(--font-mono);
   line-height: 1.7;
